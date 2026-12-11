@@ -308,14 +308,19 @@ html { scroll-behavior: smooth; }
   .empathy { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
-.pbanner { margin: calc(-1.5rem - 8px) calc(-8px - max(16px, env(safe-area-inset-right, 0px))) 1rem calc(-8px - max(16px, env(safe-area-inset-left, 0px))); position: relative; height: clamp(190px, 26vw, 300px); overflow: hidden; background: var(--panel-g); }
+:root { --bh: clamp(190px, 26vw, 300px); }
+.pbanner { margin: calc(-1.5rem - 8px) calc(-8px - max(16px, env(safe-area-inset-right, 0px))) 1rem calc(-8px - max(16px, env(safe-area-inset-left, 0px))); position: relative; height: var(--bh); overflow: hidden; background: var(--panel-g); }
 .pbanner .ph { position: absolute; inset: 0; }
 .pbanner .ph { display: block; }
 .pbanner .ill { width: 100%; height: 100%; display: block; }
 .pbanner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,58,50,.92) 0%, rgba(20,58,50,.7) 38%, rgba(20,58,50,0) 62%); }
 .pbanner .txt { position: absolute; z-index: 2; left: max(16px, calc((100% - 1100px) / 2)); right: 16px; bottom: clamp(1rem, 3vw, 2rem); color: #fff; max-width: 34rem; }
 .pbanner .txt .k { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mark); margin: 0 0 .4rem; }
-@media (max-width: 640px) { .pbanner { height: 250px; } .pbanner::after { background: linear-gradient(180deg, rgba(20,58,50,.95) 0%, rgba(20,58,50,.8) 38%, rgba(20,58,50,0) 62%); } .pbanner .txt { top: 1rem; bottom: auto; } }
+@media (max-width: 640px) { :root { --bh: 320px; } .pbanner::after { background: linear-gradient(180deg, rgba(20,58,50,.95) 0%, rgba(20,58,50,.8) 38%, rgba(20,58,50,0) 62%); } .pbanner .txt { top: 5.6rem; bottom: auto; } #top nav { gap: 0.4rem 0.95rem; font-size: 0.88rem; } #top { gap: 0.3rem 1rem; } }
+#top { margin-top: calc(-1rem - var(--bh)); transition: background-color .25s, box-shadow .25s, color .25s; }
+#top.over { background: transparent; box-shadow: none; clip-path: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#top.over .name, #top.over nav a { color: #fff; text-shadow: 0 1px 8px rgba(10,40,34,.55); }
+.pbanner .txt { bottom: clamp(1rem, 3vw, 2rem); }
 .pbanner .txt h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.35rem, 3.4vw, 2.3rem); line-height: 1.12; margin: 0; }
 </style>
 
@@ -1066,6 +1071,10 @@ html { scroll-behavior: smooth; }
     document.documentElement.classList.add('js');
     document.querySelectorAll('.section, .cs-section, .cs-head, .hero, .field, .foot').forEach(function (n) { io.observe(n); });
   }
+
+  var topEl = document.getElementById('top');
+  function setOver() { if (!topEl) return; var pb = document.querySelector('.pbanner'); if (pb) topEl.style.marginBottom = Math.max(0, pb.offsetHeight + 16 - topEl.offsetHeight + 9.6) + 'px'; var bh = document.querySelector('.pbanner'); var lim = bh ? bh.offsetHeight - 70 : 0; topEl.classList.toggle('over', window.scrollY < lim); }
+  window.addEventListener('scroll', setOver, { passive: true }); window.addEventListener('resize', setOver); setOver();
 
   var moreBtn = document.getElementById('more-btn'), more = document.getElementById('more-works');
   if (moreBtn && more) {
