@@ -136,6 +136,11 @@ a:focus-visible, h1:focus-visible { outline: 3px solid var(--mark); outline-offs
 .cover .cap { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
 .case .body { padding: 2rem; display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
 .case h3 { font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 700; }
+.banner { margin: calc(-1.5rem - 8px) calc(-8px - max(16px, env(safe-area-inset-right, 0px))) 1rem calc(-8px - max(16px, env(safe-area-inset-left, 0px))); position: relative; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1.1rem; padding: 0.65rem 3rem 0.65rem 1rem; background: var(--panel-g); color: var(--on-g); font-size: 0.95rem; text-align: center; }
+.banner p { margin: 0; }
+.banner a { color: var(--on-g); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.banner a:focus-visible, .banner button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.banner button { position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%); background: transparent; border: 0; color: var(--on-g); font-size: 1.5rem; line-height: 1; cursor: pointer; padding: 0.2rem 0.55rem; }
 .more-works { display: flex; flex-direction: column; gap: 2rem; }
 button.btn { font: inherit; font-weight: 600; cursor: pointer; background: transparent; }
 .psi { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.9rem 1.25rem; margin: 0; }
@@ -313,6 +318,11 @@ html { scroll-behavior: smooth; }
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
+<aside class="banner" id="banner" aria-label="Availability">
+  <p>Open to UX research and design roles in India and the GCC.</p>
+  <a href="mailto:hananbinthbasheer35@gmail.com">Say hello</a>
+  <button type="button" id="banner-x" aria-label="Dismiss banner">&times;</button>
+</aside>
 <div class="wrap">
 
 <!-- HOME -->
@@ -1007,6 +1017,13 @@ html { scroll-behavior: smooth; }
     document.documentElement.classList.add('js');
     document.querySelectorAll('.section, .cs-section, .cs-head, .hero, .field, .foot').forEach(function (n) { io.observe(n); });
   }
+
+  var banner = document.getElementById('banner'), bx = document.getElementById('banner-x');
+  try { if (sessionStorage.getItem('bannerOff') === '1') banner.hidden = true; } catch (e) {}
+  if (bx) bx.addEventListener('click', function () {
+    banner.hidden = true;
+    try { sessionStorage.setItem('bannerOff', '1'); } catch (e) {}
+  });
 
   var moreBtn = document.getElementById('more-btn'), more = document.getElementById('more-works');
   if (moreBtn && more) {
