@@ -1073,7 +1073,7 @@ html { scroll-behavior: smooth; }
   }
 
   var topEl = document.getElementById('top');
-  function setOver() { if (!topEl) return; var pb = document.querySelector('.pbanner'); if (pb) topEl.style.marginBottom = Math.max(0, pb.offsetHeight + 16 - topEl.offsetHeight + 9.6) + 'px'; var bh = document.querySelector('.pbanner'); var lim = bh ? bh.offsetHeight - 70 : 0; topEl.classList.toggle('over', window.scrollY < lim); }
+  function setOver() { if (!topEl) return; var pb = document.querySelector('.pbanner'); if (pb) topEl.style.marginBottom = Math.max(0, pb.offsetHeight - 56 - topEl.offsetHeight + 9.6) + 'px'; var bh = document.querySelector('.pbanner'); var lim = bh ? bh.offsetHeight - 70 : 0; topEl.classList.toggle('over', window.scrollY < lim); }
   window.addEventListener('scroll', setOver, { passive: true }); window.addEventListener('resize', setOver); setOver();
 
   var moreBtn = document.getElementById('more-btn'), more = document.getElementById('more-works');
