@@ -1066,6 +1066,8 @@ body.in-case .pbanner { display: none; }
     'hire-merit': { el: document.getElementById('v-hm'), head: 'hm-h' },
     'ignite-study': { el: document.getElementById('v-ignite'), head: 'ig-h' }
   };
+  function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
+  var viewNames = { 'field-study': 'AadiYouth field study', 'ifi-study': 'IFI app', 'hire-merit': 'Hire Merit', 'ignite-study': 'Ignite India' };
   var home = document.getElementById('v-home');
   var first = true;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1098,6 +1100,18 @@ body.in-case .pbanner { display: none; }
     document.querySelectorAll('.section, .cs-section, .cs-head, .hero, .field, .foot').forEach(function (n) { io.observe(n); });
   }
 
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var where = (location.hash || '#home').replace('#', '');
+    if (href.indexOf('mailto:') === 0) track('email_click', { page: where });
+    else if (href.indexOf('linkedin.com') > -1) track('linkedin_click', { page: where });
+  });
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin && location.protocol !== 'file:') return;
+    var d = e.data; if (!d || d.type !== 'aadiyouth-proto') return;
+    track(d.name === 'language' ? 'prototype_language_change' : 'prototype_interact', d.name === 'language' ? { language: d.lang } : {});
+  });
   var topEl = document.getElementById('top');
   function setOver() { if (!topEl) return; var pb = document.querySelector('.pbanner'); if (pb) topEl.style.marginBottom = Math.max(0, pb.offsetHeight - 56 - topEl.offsetHeight + 9.6) + 'px'; var bh = document.querySelector('.pbanner'); var lim = bh ? bh.offsetHeight - 70 : 0; topEl.classList.toggle('over', window.scrollY < lim); }
   window.addEventListener('scroll', setOver, { passive: true }); window.addEventListener('resize', setOver); setOver();
@@ -1126,6 +1140,9 @@ body.in-case .pbanner { display: none; }
       var el = h ? document.getElementById(h) : null;
       if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
     }
+    var vn = active ? viewNames[h] : null;
+    if (vn) track('case_study_view', { case_study: vn });
+    else if (!h) track('landing_view');
     first = false;
   }
   window.addEventListener('hashchange', route);

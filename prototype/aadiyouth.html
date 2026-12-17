@@ -89,9 +89,11 @@ var sp;function show(){clearTimeout(sp);if(cur==='splash')sp=setTimeout(function
 function fit(){var h=innerHeight-84,w=innerWidth-8,k=Math.min(1,h/915,w/412);stage.style.transform='scale('+k+')';stage.style.marginBottom=(915*k-915)+'px';stage.style.width='412px';}
 var tt;function say(){toast.textContent=T[lang];toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1600)}
 function closeDd(){document.querySelectorAll('.dd').forEach(function(d){d.hidden=true});document.querySelectorAll('[data-lang-btn]').forEach(function(b){b.setAttribute('aria-expanded','false')})}
+var did=false;function msg(n,l){try{parent.postMessage({type:'aadiyouth-proto',name:n,lang:l},'*')}catch(e){}}
 function act(t){
+ if(!did&&t.closest('[data-go],[data-back],[data-pick],[data-splash],[data-vid]')){did=true;msg('interact')}
  var sc=t.closest('[data-splash]');if(sc){cur='home';show();return}
- var pk=t.closest('[data-pick]');if(pk){lang=pk.dataset.pick;show();return}
+ var pk=t.closest('[data-pick]');if(pk){lang=pk.dataset.pick;show();msg('language',lang);return}
  var lb=t.closest('[data-lang-btn]');if(lb){var d=lb.parentNode.querySelector('.dd');var o=d.hidden;closeDd();d.hidden=!o;lb.setAttribute('aria-expanded',o?'true':'false');return}
  if(!t.closest('.dd'))closeDd();
  var b=t.closest('[data-back]');if(b){cur=b.dataset.back;show();return}
@@ -101,7 +103,7 @@ function act(t){
  var s=t.closest('.spkb,.bar .iconbtn');if(s){s.classList.remove('speak');void s.offsetWidth;s.classList.add('speak')}}
 document.addEventListener('click',function(e){act(e.target)});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('[tabindex]')){e.preventDefault();act(e.target)}});
-document.querySelectorAll('.tog button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;show()}});
+document.querySelectorAll('.tog button').forEach(function(b){b.onclick=function(){lang=b.dataset.l;show();msg('language',lang)}});
 document.querySelectorAll('[data-go],[data-soon],[data-back],.spkb,[data-vid],[data-splash],[data-lang-btn],[data-pick]').forEach(function(e){e.setAttribute('tabindex','0');e.setAttribute('role','button')});
 addEventListener('resize',fit);fit();show();
 </script></body></html>
