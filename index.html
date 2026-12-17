@@ -311,7 +311,10 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 :root { --bh: clamp(190px, 26vw, 300px); }
-.proto-frame { display: block; width: 100%; max-width: 480px; height: 760px; border: 0; border-radius: 20px; background: #e9ece8; margin-top: 1rem; }
+.proto-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: center; margin-top: 1rem; }
+.proto-pts { margin: 0.8rem 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+@media (min-width: 900px) { .proto-grid { grid-template-columns: 1fr 480px; gap: 3rem; } }
+.proto-frame { display: block; width: 100%; max-width: 480px; height: 760px; border: 0; border-radius: 20px; background: #e9ece8; justify-self: center; }
 @media (max-width: 640px) { .proto-frame { height: 700px; } }
 .pbanner { margin: calc(-1.5rem - 8px) calc(-8px - max(16px, env(safe-area-inset-right, 0px))) 1rem calc(-8px - max(16px, env(safe-area-inset-left, 0px))); position: relative; height: var(--bh); overflow: hidden; background: var(--panel-g); }
 body.in-case .pbanner { display: none; }
@@ -730,7 +733,19 @@ body.in-case .pbanner { display: none; }
   <section class="cs-section proto" aria-labelledby="cs-proto">
     <p class="eyebrow">Prototype</p>
     <h2 id="cs-proto">Try the AadiYouth prototype</h2>
-    <iframe class="proto-frame" src="prototype/aadiyouth.html" title="AadiYouth interactive prototype" loading="lazy"></iframe>
+    <div class="proto-grid">
+      <div class="proto-txt">
+        <p>AadiYouth is a voice-assisted guidance app for tribal youth. Tap through the splash screen, home, Exam Guidance, a NEET registration page and Learn Language.</p>
+        <ul class="proto-pts">
+          <li>Tap <strong>Change language</strong> on the home screen, or use the toggle above the phone, to switch between English and Malayalam.</li>
+          <li>Every card and every step has a speaker button, so the app can be heard as well as read.</li>
+          <li>Short text, large icons and large tap targets.</li>
+          <li>Malayalam wording is a draft and needs review by a native speaker.</li>
+        </ul>
+        <p class="note">Design prototype, not user-tested. The speaker buttons show the interaction but do not play sound.</p>
+      </div>
+      <iframe class="proto-frame" src="prototype/aadiyouth.html" title="AadiYouth interactive prototype" loading="lazy"></iframe>
+    </div>
   </section>
 
   <section class="cs-section" aria-labelledby="cs-limits">
